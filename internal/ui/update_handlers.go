@@ -631,13 +631,13 @@ func (m *model) handleFavoritesModeKeys(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.favorites.nameInput.SetValue("")
 		return m, nil
 
-	case "up":
+	case "up", "k":
 		if len(favList) > 0 && m.favorites.selectedIndex > 0 {
 			m.favorites.selectedIndex--
 		}
 		return m, nil
 
-	case "down":
+	case "down", "j":
 		if len(favList) > 0 && m.favorites.selectedIndex < len(favList)-1 {
 			m.favorites.selectedIndex++
 		}

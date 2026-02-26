@@ -649,17 +649,20 @@ func (m model) renderFavoritesView() string {
 		listItems = append(listItems, emptyMsg)
 	} else {
 		selectedStyle := lipgloss.NewStyle().
-			Background(lipgloss.Color(ColorPalette["Font"])).
-			Foreground(lipgloss.Color(ColorWhite)).
+			Background(lipgloss.Color(ColorPalette["Selected"])).
+			Foreground(lipgloss.Color(ColorPalette["White"])).
 			Bold(true).
 			Padding(0, 1)
 
 		normalStyle := lipgloss.NewStyle().
-			Foreground(lipgloss.Color(ColorWhite)).
+			Foreground(lipgloss.Color(ColorPalette["White"])).
 			Padding(0, 1)
 
 		fontStyle := lipgloss.NewStyle().
-			Foreground(lipgloss.Color(ColorFaint))
+			Foreground(lipgloss.Color(ColorPalette["Gray"]))
+
+		selectedFontStyle := lipgloss.NewStyle().
+			Foreground(lipgloss.Color(ColorPalette["White"]))
 
 		for i, fav := range favList {
 			// Truncate name if too long
@@ -669,13 +672,13 @@ func (m model) renderFavoritesView() string {
 			}
 
 			// Build display line with font info
-			fontInfo := fontStyle.Render(fmt.Sprintf(" [%s]", fav.FontName))
-
 			var line string
 			if i == m.favorites.selectedIndex {
-				line = selectedStyle.Render(name) + fontInfo
+				fontInfo := selectedFontStyle.Render(fmt.Sprintf(" [%s]", fav.FontName))
+				line = selectedStyle.Render("▶ "+name) + fontInfo
 			} else {
-				line = normalStyle.Render(name) + fontInfo
+				fontInfo := fontStyle.Render(fmt.Sprintf(" [%s]", fav.FontName))
+				line = normalStyle.Render("  "+name) + fontInfo
 			}
 
 			listItems = append(listItems, line)
