@@ -1,0 +1,137 @@
+{
+  "analysis_timestamp": "2025-01-27T00:00:00Z",
+  "project_name": "bit",
+  
+  "entry_points": [
+    {
+      "file": "cmd/bit/main.go",
+      "purpose": "Main CLI/TUI application entry point - handles both interactive UI and CLI mode"
+    },
+    {
+      "file": "cmd/ansifonts/main.go",
+      "purpose": "Library example/demo entry point"
+    }
+  ],
+  
+  "discovered_features": [
+    {
+      "name": "Interactive Terminal UI",
+      "files": ["internal/ui/app.go", "internal/ui/view_renderers.go", "internal/ui/update_handlers.go", "internal/ui/ui_layout.go"],
+      "routes": [],
+      "description": "Full-featured TUI built with Bubbletea for creating ANSI art with real-time preview, 6 control panels (text input, font selection, spacing, colors, scale, shadows)"
+    },
+    {
+      "name": "Font Rendering Library",
+      "files": ["ansifonts/render.go", "ansifonts/loader.go", "ansifonts/alignment.go", "ansifonts/scaling.go", "ansifonts/kerning.go"],
+      "routes": [],
+      "description": "Standalone Go library for rendering text with 100+ bitmap fonts, supports ANSI colors, gradients, shadows, scaling, and alignment"
+    },
+    {
+      "name": "Multi-Format Export",
+      "files": ["internal/export/manager.go", "internal/export/png.go", "internal/export/types.go"],
+      "routes": [],
+      "description": "Export rendered art to multiple formats: PNG (with transparent background), TXT, Go, JavaScript, Python, Rust, and Bash code"
+    },
+    {
+      "name": "Favorites Management",
+      "files": ["internal/favorites/manager.go", "internal/favorites/storage.go", "internal/favorites/types.go"],
+      "routes": [],
+      "description": "Save and load favorite text configurations with persistent storage"
+    },
+    {
+      "name": "CLI Mode",
+      "files": ["cmd/bit/main.go"],
+      "routes": [],
+      "description": "Command-line interface for quick text rendering with flags for fonts, colors, gradients, shadows, spacing, and alignment"
+    },
+    {
+      "name": "Text Effects",
+      "files": ["ansifonts/render.go", "internal/ui/colors.go"],
+      "routes": [],
+      "description": "Advanced text effects including color gradients (4 directions), shadows (horizontal/vertical with 3 styles), and scaling (0.5x-4x)"
+    },
+    {
+      "name": "Font Collection",
+      "files": ["ansifonts/fonts/"],
+      "routes": [],
+      "description": "100+ embedded bitmap fonts in .bit format (JSON) covering classic terminal, retro gaming, modern pixel, and decorative styles"
+    }
+  ],
+  
+  "architecture_patterns": [
+    "Model-View-Update (MVU) pattern via Bubbletea framework",
+    "Feature-based module organization (ui, export, favorites, ansifonts)",
+    "Separation of concerns: library (ansifonts) independent from TUI (internal/ui)",
+    "Manager pattern for export and favorites functionality",
+    "File-based persistence for favorites (no database)",
+    "Lazy font loading for memory efficiency"
+  ],
+  
+  "folder_structure": {
+    "cmd/bit/": "Main CLI/TUI application entry point",
+    "cmd/ansifonts/": "Library example/demo",
+    "internal/ui/": "Terminal UI implementation with Bubbletea",
+    "internal/export/": "Multi-format export functionality",
+    "internal/favorites/": "Favorites management and persistence",
+    "ansifonts/": "Standalone font rendering library",
+    "ansifonts/fonts/": "Embedded bitmap font files (.bit format)",
+    "context-os/": "Context-OS product documentation and standards"
+  },
+  
+  "tech_stack": {
+    "language": "Go",
+    "runtime": "Go 1.25+",
+    "framework": "Bubbletea (TUI framework)",
+    "frontend": "Terminal UI (no web frontend)",
+    "database": "File-based storage (no database)",
+    "testing": "Go testing framework (built-in)",
+    "package_manager": "go mod"
+  },
+  
+  "dependencies": [
+    {
+      "name": "github.com/charmbracelet/bubbletea",
+      "version": "v1.3.6",
+      "purpose": "TUI framework for interactive terminal applications"
+    },
+    {
+      "name": "github.com/charmbracelet/bubbles",
+      "version": "v0.21.0",
+      "purpose": "UI components for Bubbletea (textinput, etc.)"
+    },
+    {
+      "name": "github.com/charmbracelet/lipgloss",
+      "version": "v1.1.0",
+      "purpose": "Styling library for terminal UI"
+    },
+    {
+      "name": "golang.org/x/text",
+      "version": "v0.29.0",
+      "purpose": "Text processing utilities"
+    }
+  ],
+  
+  "coding_patterns": [
+    "Model-View-Update (MVU) architecture via Bubbletea",
+    "Struct-based models for UI state management",
+    "Command pattern for handling user interactions",
+    "Manager pattern for export and favorites operations",
+    "Type-safe enums for configuration options",
+    "Error handling with explicit error returns",
+    "Package-level constants for configuration",
+    "Test files co-located with source files (*_test.go)"
+  ],
+  
+  "naming_conventions": {
+    "files": "snake_case for Go files, e.g., font_loader.go, view_renderers.go",
+    "classes": "PascalCase for types and structs, e.g., ExportManager, model",
+    "functions": "camelCase for functions, e.g., InitialModel(), handleExportModeKeys()",
+    "packages": "lowercase single word, e.g., ui, export, favorites"
+  },
+  
+  "confidence": {
+    "features": "high",
+    "tech_stack": "high",
+    "notes": "Well-structured Go project with clear separation between library and TUI. All major features identified from code structure and README."
+  }
+}

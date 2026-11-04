@@ -1,0 +1,19 @@
+version: 1.0.0
+last_compiled: 2025-12-19 17:45:49
+
+# ================================================
+# Compiled with the following settings:
+#
+# To change these settings, run ~/context-os/scripts/project-update.sh to re-compile your project with the new settings.
+# ================================================
+profile: default
+
+# Installed agents
+agents:
+  - cursor
+
+# Agent-specific settings
+agent_settings:
+  claude_code:
+    use_subagents: true
+    standards_as_skills: false
