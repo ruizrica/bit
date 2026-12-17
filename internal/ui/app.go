@@ -5,7 +5,7 @@ package ui
 
 import (
 	"fmt"
-	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/charmbracelet/bubbles/textinput"
@@ -430,14 +430,14 @@ func (m *model) performBinaryExport(content []byte, filename, formatName string)
 	}
 
 	// Set export confirmation message using the actual filename that was saved
-	cwd, _ := os.Getwd()
+	dir := m.export.manager.BasePath()
 	sanitizedFilename := export.SanitizeFilename(filename)
 	format := m.export.manager.GetFormatByName(formatName)
 	if format != nil && !strings.HasSuffix(sanitizedFilename, format.Extension) {
 		sanitizedFilename += format.Extension
 	}
 	m.export.showConfirmation = true
-	m.export.confirmationText = fmt.Sprintf("Exported to %s/%s", cwd, sanitizedFilename)
+	m.export.confirmationText = fmt.Sprintf("Exported to %s", filepath.Join(dir, sanitizedFilename))
 }
 
 // performExport actually writes the file
@@ -450,7 +450,7 @@ func (m *model) performExport(content, filename, formatName string) {
 	}
 
 	// Set export confirmation message using the actual filename that was saved
-	cwd, _ := os.Getwd()
+	dir := m.export.manager.BasePath()
 	// Sanitize the filename and add extension if needed to match what was actually saved
 	sanitizedFilename := export.SanitizeFilename(filename)
 	format := m.export.manager.GetFormatByName(formatName)
@@ -458,7 +458,7 @@ func (m *model) performExport(content, filename, formatName string) {
 		sanitizedFilename += format.Extension
 	}
 	m.export.showConfirmation = true
-	m.export.confirmationText = fmt.Sprintf("Exported to %s/%s", cwd, sanitizedFilename)
+	m.export.confirmationText = fmt.Sprintf("Exported to %s", filepath.Join(dir, sanitizedFilename))
 }
 
 // getFormatDescription returns the description for a given export format

@@ -2,7 +2,6 @@ package ui
 
 import (
 	"fmt"
-	"os"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -269,22 +268,19 @@ func (m model) renderExportView() string {
 		Foreground(lipgloss.Color(ColorFaint)).
 		Render("TAB: Select format, Write filename and press ENTER to export, ESC to cancel")
 
-	cwd, err := os.Getwd()
-	if err != nil {
-		cwd = "current directory"
-	}
+	dir := m.export.manager.BasePath()
 
 	filename := m.export.filenameInput.Value()
 	var fullPath string
 	if filename != "" {
 		sanitized := export.SanitizeFilename(filename)
 		if sanitized != "" {
-			fullPath = filepath.Join(cwd, sanitized+m.getFormatExtension(m.export.format))
+			fullPath = filepath.Join(dir, sanitized+m.getFormatExtension(m.export.format))
 		} else {
-			fullPath = fmt.Sprintf("%s/", cwd)
+			fullPath = dir + string(filepath.Separator)
 		}
 	} else {
-		fullPath = fmt.Sprintf("%s/", cwd)
+		fullPath = dir + string(filepath.Separator)
 	}
 
 	directoryInfo := lipgloss.NewStyle().

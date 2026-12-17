@@ -48,6 +48,11 @@ func getDesktopPath() string {
 	return filepath.Join(home, "Desktop")
 }
 
+// BasePath returns the directory exports are written to
+func (em *ExportManager) BasePath() string {
+	return em.basePath
+}
+
 // GetSupportedFormats returns the list of supported export formats
 func (em *ExportManager) GetSupportedFormats() []ExportFormat {
 	return em.formats
